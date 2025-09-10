@@ -1,0 +1,291 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shree Divya Mandir</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f9f5e3 0%, #f0e1b8 100%);
+      color: #4b3b1b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+    }
+    header {
+      background-color: #b97a20;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 4px 8px rgba(185, 122, 32, 0.4);
+      text-align: center;
+      color: #fff8dc;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    header h1 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-shadow: 2px 2px 4px #7a5a0c;
+      margin: 0;
+    }
+    nav {
+      background-color: #d9b44a;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem 0;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #4b3b1b;
+      box-shadow: inset 0 -3px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 72px;
+      z-index: 40;
+    }
+    nav a {
+      color: #4b3b1b;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    nav a:hover,
+    nav a:focus {
+      color: #7a5a0c;
+      outline: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 2rem auto 6rem auto;
+      padding: 0 1rem;
+      flex-grow: 1;
+    }
+    main h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      border-bottom: 3px solid #b97a20;
+      padding-bottom: 0.5rem;
+      color: #7a5a0c;
+    }
+    main p {
+      font-size: 1.125rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      color: #5a4a1a;
+    }
+    main ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #5a4a1a;
+    }
+    main ul li {
+      margin-bottom: 0.5rem;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .gallery img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    footer {
+      background-color: #b97a20;
+      color: #fff8dc;
+      text-align: center;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 10;
+    }
+    #hacked-container {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255 255 255 / 0.9);
+      border: 2px solid #006600;
+      border-radius: 8px;
+      padding: 0.25rem 0.75rem;
+      user-select: none;
+      z-index: 9999;
+      max-width: 90vw;
+      box-shadow: 0 0 10px rgba(0, 102, 0, 0.7);
+      font-weight: 700;
+      font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+      color: #01411c;
+      white-space: nowrap;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+    #hacked-container img {
+      width: 20px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid #006600;
+      box-shadow: 0 0 5px #006600;
+    }
+    #hacked-container.stuck {
+      top: 50%;
+      bottom: auto;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 102, 0, 0.95);
+      color: #00ff00;
+      box-shadow:
+        0 0 10px #00ff00,
+        0 0 20px #00ff00,
+        0 0 30px #00ff00;
+      font-size: clamp(1.5rem, 6vw, 3rem);
+      letter-spacing: 0.2em;
+      white-space: nowrap;
+      border-color: #00ff00;
+      cursor: default;
+      user-select: none;
+      z-index: 11000;
+    }
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      nav {
+        flex-wrap: wrap;
+        gap: 1rem;
+        top: 60px;
+      }
+      main {
+        margin: 1.5rem 1rem 6rem 1rem;
+      }
+      #hacked-container.stuck {
+        font-size: clamp(1rem, 8vw, 2rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Shree Divya Mandir</h1>
+  </header>
+  <nav aria-label="Primary navigation">
+    <a href="#about" tabindex="0">About Hinduism</a>
+    <a href="#beliefs" tabindex="0">Core Beliefs</a>
+    <a href="#rituals" tabindex="0">Rituals & Festivals</a>
+    <a href="#contact" tabindex="0">Contact</a>
+  </nav>
+  <main>
+    <section id="about" tabindex="0">
+      <h2>About Hinduism</h2>
+      <p>
+        Hinduism is one of the world's oldest religions, with a rich tapestry of traditions, philosophies, and cultural practices. It is a way of life for millions, emphasizing dharma (righteousness), karma (action and consequence), and moksha (liberation).
+      </p>
+      <p>
+        Rooted in the Indian subcontinent, Hinduism encompasses diverse beliefs and rituals but is united by sacred texts like the Vedas, Upanishads, Bhagavad Gita, and epics such as the Ramayana and Mahabharata.
+      </p>
+      <p>
+        The religion encourages spiritual growth through meditation, devotion, and ethical living, fostering harmony between the individual, society, and the cosmos.
+      </p>
+    </section>
+    <section id="beliefs" tabindex="0">
+      <h2>Core Beliefs</h2>
+      <ul>
+        <li><strong>Dharma:</strong> The moral and ethical duties one must follow.</li>
+        <li><strong>Karma:</strong> The law of cause and effect governing actions.</li>
+        <li><strong>Samsara:</strong> The cycle of birth, death, and rebirth.</li>
+        <li><strong>Moksha:</strong> Liberation from the cycle of samsara.</li>
+        <li><strong>Deities:</strong> Worship of many gods and goddesses representing universal principles.</li>
+        <li><strong>Yoga and Meditation:</strong> Paths to spiritual realization and self-discipline.</li>
+      </ul>
+    </section>
+    <section id="rituals" tabindex="0">
+      <h2>Rituals & Festivals</h2>
+      <p>
+        Hindu rituals are vibrant and varied, including daily puja (worship), meditation, and ceremonies marking life events. Festivals like Diwali, Holi, Navratri, and Maha Shivaratri celebrate the divine and the changing seasons.
+      </p>
+      <p>
+        Temples serve as spiritual centers where devotees gather for prayer, music, and community events, fostering devotion and cultural continuity.
+      </p>
+      <div class="gallery" aria-label="Hindu religion photo gallery">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Diwali_lights_in_India.jpg" alt="Diwali festival with lamps lit in a Hindu temple" loading="lazy" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Holi_celebration_in_India_2013.jpg" alt="Holi festival with people throwing colored powder" loading="lazy" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Navratri_dance_in_Gujarat.jpg" alt="Navratri traditional dance celebration" loading="lazy" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Maha_Shivaratri_celebration_in_India.jpg" alt="Maha Shivaratri festival with devotees and lamps" loading="lazy" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Temple_in_Varanasi_India.jpg" alt="Ancient Hindu temple in Varanasi" loading="lazy" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Statue_of_Lord_Ganesha_in_Mumbai.jpg" alt="Statue of Lord Ganesha in Mumbai" loading="lazy" />
+      </div>
+    </section>
+    <section id="contact" tabindex="0" class="mt-10">
+      <h2>Contact Us</h2>
+      <p>
+        Shree Divya Mandir<br />
+        123 Temple Road, Mumbai, Maharashtra, India<br />
+        Phone: <a href="tel:+912234567890" class="text-yellow-800 hover:underline">+91 22 3456 7890</a><br />
+        Email: <a href="mailto:info@shreedivyamandir.in" class="text-yellow-800 hover:underline">info@shreedivyamandir.in</a>
+      </p>
+    </section>
+  </main>
+  <footer>
+    &copy; 2024 Shree Divya Mandir. All rights reserved.
+  </footer>
+
+  <div
+    id="hacked-container"
+    role="alert"
+    aria-live="polite"
+    aria-atomic="true"
+    title="Hacked notification"
+  >
+    <span>HACKED BY C9 UZAIR</span>
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/3/32/Flag_of_Pakistan.svg"
+      alt="Pakistan national flag with green field and white crescent moon and star"
+      width="20"
+      height="14"
+      aria-hidden="true"
+      focusable="false"
+    />
+  </div>
+
+  <script>
+    const hacked = document.getElementById('hacked-container');
+    const threshold = 150; // px from bottom to trigger stuck
+
+    function checkScroll() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const viewportHeight = window.innerHeight;
+      const fullHeight = document.body.scrollHeight;
+
+      if (scrollY + viewportHeight >= fullHeight - threshold) {
+        hacked.classList.add('stuck');
+      } else {
+        hacked.classList.remove('stuck');
+      }
+    }
+
+    window.addEventListener('scroll', checkScroll);
+    window.addEventListener('resize', checkScroll);
+    document.addEventListener('DOMContentLoaded', checkScroll);
+  </script>
+</body>
+</html>
